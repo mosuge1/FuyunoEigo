@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>英語課題クイズ＆履歴</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --warning: #d97706;
+    --warning-light: #fef3c7;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .tabs {
+    display: flex;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .spell-btn {
+    border: 1px solid #c7d2fe;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .spell-btn:active {
+    transform: scale(0.97);
+  }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  select, input[type="number"], textarea {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    outline: none;
+  }
+
+  select:focus, input[type="number"]:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+
+  .date-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .date-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .date-chip input {
+    accent-color: var(--primary);
+    margin: 0;
+  }
+
+  .range-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .range-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .range-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 3px 8px;
+    border-radius: 6px;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  .range-row select {
+    min-width: 96px;
+  }
+
+  .range-row input[type="number"] {
+    width: 72px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .type-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    transition: opacity 0.2s, filter 0.2s;
+  }
+
+  .toggle-row:last-child {
+    border-bottom: none;
+  }
+
+  .toggle-row.dimmed {
+    opacity: 0.45;
+    filter: grayscale(0.7);
+    pointer-events: none;
+  }
+
+  .toggle-title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .toggle-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .toggle-note {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--danger);
+    margin-top: 2px;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: var(--primary);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+
+  .sub-panel {
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-left: 3px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mode-pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .mode-pill {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .mode-pill.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    width: 100%;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background: #f1f5f9;
+    color: var(--text);
+  }
+
+  .btn-danger {
+    background: var(--danger-light);
+    color: var(--danger);
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  /* Quiz Screen */
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .quiz-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .timer-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+    background: #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .q-id-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .q-text {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: pre-wrap;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-light);
+    color: #14532d;
+  }
+
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-light);
+    color: #7f1d1d;
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  /* Sortable Box UI */
+  .sort-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .sort-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sort-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: grab;
+    user-select: none;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+
+  .sort-item:active {
+    cursor: grabbing;
+  }
+
+  .sort-item.dragging {
+    opacity: 0.55;
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .sort-item.pos-ok {
+    border-color: var(--success);
+    background: var(--success-light);
+    color: #14532d;
+  }
+
+  .sort-item.pos-ng {
+    border-color: var(--danger);
+    background: var(--danger-light);
+    color: #7f1d1d;
+  }
+
+  .sort-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .sort-pos {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sort-word {
+    word-break: break-word;
+  }
+
+  .sort-controls {
+    display: inline-flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .sort-move-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 6px;
+    width: 32px;
+    height: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sort-move-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .sort-submit-btn {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .word-ok {
+    color: var(--success);
+    font-weight: 800;
+  }
+
+  .word-ng {
+    color: var(--danger);
+    font-weight: 800;
+  }
+
+  .feedback-banner {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .feedback-banner.ok {
+    background: var(--success-light);
+    color: var(--success);
+  }
+
+  .feedback-banner.ng {
+    background: var(--danger-light);
+    color: var(--danger);
+  }
+
+  /* Progress Bar with 10% ticks */
+  .progress-wrap {
+    margin: 12px 0;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .progress-track {
+    position: relative;
+    height: 16px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #16a34a);
+    transition: width 0.3s ease;
+  }
+
+  .progress-ticks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .progress-ticks span {
+    flex: 1;
+    border-right: 1px solid rgba(255,255,255,0.65);
+  }
+
+  .progress-ticks span:last-child {
+    border-right: none;
+  }
+
+  /* Slide hint & Tables */
+  .slide-hint {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #f8fafc;
+    font-weight: 800;
+    color: var(--text-muted);
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .filter-bar select {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  /* Mastery Animated Toggle (right-side expand) */
+  .mastery-cell {
+    width: 112px;
+    text-align: center;
+  }
+
+  .mastery-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    background: #f1f5f9;
+    border-radius: 999px;
+    padding: 3px;
+    height: 32px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+    margin-left: auto;
+  }
+
+  .mastery-track.collapsed {
+    width: 34px;
+  }
+
+  .mastery-track.expanded {
+    width: 102px;
+  }
+
+  .m-btn {
+    width: 28px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .m-btn.active-o {
+    background: var(--success-light);
+    color: var(--success);
+  }
+
+  .m-btn.active-t {
+    background: var(--warning-light);
+    color: var(--warning);
+  }
+
+  .m-btn.active-x {
+    background: var(--danger-light);
+    color: var(--danger);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+  }
+
+  .modal h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .modal p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .modal textarea {
+    width: 100%;
+    min-height: 92px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    resize: vertical;
+    margin-bottom: 10px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 300;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 8px 16px 24px;
+    text-align: right;
+    font-size: 10px;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabQuiz" onclick="switchTab('quiz')">問題を解く</button>
+      <button class="tab-btn" id="tabHistory" onclick="switchTab('history')">過去の履歴</button>
+    </div>
+    <button class="spell-btn" onclick="openSpellModal()">✨ セーブ呪文</button>
+  </div>
+</header>
+
+<main>
+  <!-- SETUP VIEW -->
+  <section id="viewSetup">
+    <div class="card">
+      <h2>出題設定</h2>
+      <span class="section-label">1. 日付グループ（複数選択可）</span>
+      <div class="date-checks" id="dateChecks"></div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">2. 出題範囲（日付＋番号）</span>
+      <div class="range-box">
+        <div class="range-row">
+          <span class="range-tag">開始</span>
+          <select id="startDate" onchange="onRangeChange('start')"></select>
+          <input type="number" id="startNum" min="1" max="98" value="1" onchange="onRangeChange('start')" oninput="onRangeChange('start')">
+          <span>問目</span>
+          <span class="type-badge" id="startTypeBadge">4択問題</span>
+        </div>
+        <div class="range-row">
+          <span class="range-tag">終了</span>
+          <select id="endDate" onchange="onRangeChange('end')"></select>
+          <input type="number" id="endNum" min="1" max="98" value="98" onchange="onRangeChange('end')" oninput="onRangeChange('end')">
+          <span>問目</span>
+          <span class="type-badge" id="endTypeBadge">並べ替え</span>
+        </div>
+      </div>
+      <div style="margin-top:8px; font-size:12px; color:var(--text-muted);" id="rangeCountLabel">選択中の問題数：98問</div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">3. 出題オプション</span>
+      <div class="toggle-list">
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">ランダム出題</div>
+            <div class="toggle-desc">順番をシャッフルして出題します</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optRandom">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="padding-top:6px;">
+          <div class="mode-pills">
+            <button class="mode-pill active" id="modeAll" onclick="setDisplayMode('all')">全部</button>
+            <button class="mode-pill" id="modeChunk" onclick="setDisplayMode('chunk')">区切る</button>
+          </div>
+
+          <div id="panelAll" class="sub-panel">
+            <div class="toggle-row" style="padding:4px 0;">
+              <div>
+                <div class="toggle-title">すぐ解答表示する</div>
+                <div class="toggle-desc">選択した瞬間に正誤を表示します</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="optInstant" onchange="updateAutoPlayState()">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row" id="sortBoxModeRow" style="padding:4px 0;">
+              <div>
+                <div class="toggle-title">並べ替え問題をボックス入れ替え形式にする</div>
+                <div class="toggle-desc">OFF：ラジオボタン選択 ／ ON：縦ボックスを上下に入れ替え</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="optSortBoxMode" onchange="updateAutoPlayState()">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row" style="padding:4px 0;">
+              <div>
+                <div class="toggle-title">表示問題数を1問ずつにする</div>
+                <div class="toggle-desc">1画面に1問ずつ集中して解きます</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="optOneByOne" onchange="updateAutoPlayState()">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="autoPlayWrap" class="toggle-row hidden" style="padding:4px 0;">
+              <div>
+                <div class="toggle-title">問題の自動再生</div>
+                <div class="toggle-desc">正解時は「正解」表示の0.4秒後に自動で次へ（不正解時のみ次へボタン表示）</div>
+                <div class="toggle-note hidden" id="autoPlayNote">※並べ替えボックスのみのため無効</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="optAutoPlay">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div id="panelChunk" class="sub-panel hidden">
+            <div class="range-row">
+              <span style="font-size:13px; font-weight:700;">区切り数：</span>
+              <input type="number" id="optChunkSize" min="1" max="50" value="10" style="width:68px; text-align:center;">
+              <span style="font-size:13px;">問ごと</span>
+            </div>
+            <div class="toggle-row" style="padding:4px 0;">
+              <div>
+                <div class="toggle-title">即時答え合わせ</div>
+                <div class="toggle-desc">選択直後に正誤を表示します</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="optChunkInstant">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="startQuiz()">クイズを始める</button>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="hidden">
+    <div class="quiz-topbar">
+      <div class="quiz-meta">
+        <span id="quizProgressText">1 / 98</span>
+        <span class="timer-badge" id="timerBadge">00:00</span>
+      </div>
+      <button class="btn btn-danger" onclick="openRetireModal()">リタイア</button>
+    </div>
+
+    <div id="quizBody"></div>
+
+    <div id="quizNav" style="margin-top:14px; display:flex; gap:10px;"></div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="viewResult" class="hidden">
+    <div class="card">
+      <h2>結果発表</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="resScore">0/0</div>
+          <div class="stat-lbl">正解数</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resRate">0%</div>
+          <div class="stat-lbl">正答率</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resTime">00:00</div>
+          <div class="stat-lbl">所要時間</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="backToSetup()">設定画面に戻る</button>
+    </div>
+
+    <div class="card">
+      <h2>解答一覧</h2>
+      <div class="slide-hint" id="resSlideHint">← 左へスライドして全項目を見る</div>
+      <div class="table-scroll" id="resTableScroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>問題文</th>
+              <th>あなた</th>
+              <th>正解</th>
+              <th>結果</th>
+              <th class="mastery-cell">覚え度</th>
+            </tr>
+          </thead>
+          <tbody id="resTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY VIEW -->
+  <section id="viewHistory" class="hidden">
+    <div class="card">
+      <h2>学習状況・進捗</h2>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>進捗率（1度でも正解した問題の割合）</span>
+          <span id="overallRateText">0% (0 / 98)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallFill" style="width:0%"></div>
+          <div class="progress-ticks">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filterDate" onchange="renderHistoryTable()">
+          <option value="all">すべての日付</option>
+        </select>
+        <select id="filterType" onchange="renderHistoryTable()">
+          <option value="all">すべての形式</option>
+          <option value="4択問題">4択問題</option>
+          <option value="5択問題">5択問題</option>
+          <option value="並べ替え">並べ替え</option>
+        </select>
+        <select id="filterMastery" onchange="renderHistoryTable()">
+          <option value="all">すべての覚え度</option>
+          <option value="o">◯（完璧）</option>
+          <option value="t">△（あやしい）</option>
+          <option value="x">✕（苦手）</option>
+          <option value="none">未設定</option>
+        </select>
+        <select id="filterSort" onchange="renderHistoryTable()">
+          <option value="id_asc">ID昇順</option>
+          <option value="id_desc">ID降順</option>
+          <option value="rate_desc">正解率順</option>
+          <option value="tries_desc">試行回数順</option>
+        </select>
+      </div>
+
+      <div class="slide-hint" id="histSlideHint">← 左へスライドして全項目を見る</div>
+      <div class="table-scroll" id="histTableScroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>形式</th>
+              <th>問題文</th>
+              <th>正解</th>
+              <th>履歴</th>
+              <th class="mastery-cell">覚え度</th>
+            </tr>
+          </thead>
+          <tbody id="histTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="appVersionFooter">ver.1218.3</footer>
+
+<!-- Retire Modal -->
+<div class="modal-backdrop hidden" id="retireModal">
+  <div class="modal">
+    <h3>クイズをリタイアしますか？</h3>
+    <p>ここまでの回答を途中採点して結果画面に移動します。</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeRetireModal()">続ける</button>
+      <button class="btn btn-danger" style="padding:10px 16px; font-size:14px;" onclick="confirmRetire()">途中採点する</button>
+    </div>
+  </div>
+</div>
+
+<!-- Spell Modal -->
+<div class="modal-backdrop hidden" id="spellModal">
+  <div class="modal">
+    <h3>✨ セーブ呪文（保存・復元）</h3>
+    <p>下の呪文をコピーしてメモやLINEに保存すれば、別端末や更新後も学習履歴・覚え度を完全に復元できます。</p>
+    <span class="section-label">現在の呪文（コピー用）</span>
+    <textarea id="spellExportText" readonly></textarea>
+    <button class="btn btn-primary" style="padding:9px; font-size:13px; margin-bottom:14px;" onclick="copySpell()">呪文をコピーする</button>
+
+    <span class="section-label">呪文を貼り付けて復元</span>
+    <textarea id="spellImportText" placeholder="ここに保存しておいた呪文を貼り付け..."></textarea>
+    <div id="spellError" class="hidden" style="color:var(--danger); font-size:12px; font-weight:700; margin-bottom:8px;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeSpellModal()">閉じる</button>
+      <button class="btn btn-primary" style="width:auto; padding:9px 16px; font-size:13px;" onclick="importSpell()">復元する</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const APP_UPDATE_COUNT = 3;
+const STORAGE_KEY = "english_quiz_progress_v1";
+
+const ALL_QUESTIONS = [
+  // 1-20
+  { id: "1218_01", date: "12/18", num: 1, type: "4択問題", q: "I usually (     ) home at around eight o'clock.", options: ["leave", "am leaving", "was leaving", "will be leaving"], ans: 0 },
+  { id: "1218_02", date: "12/18", num: 2, type: "4択問題", q: "Hurry up. Everybody (     ) for you.", options: ["waited", "waits", "is waiting", "has waited"], ans: 2 },
+  { id: "1218_03", date: "12/18", num: 3, type: "4択問題", q: "Mahatma Gandhi (     ) in 1869.", options: ["has been born", "is born", "had been born", "was born"], ans: 3 },
+  { id: "1218_04", date: "12/18", num: 4, type: "4択問題", q: "These plants (     ). Can you give them a little water?", options: ["are dead", "are dying", "had died", "have died"], ans: 1 },
+  { id: "1218_05", date: "12/18", num: 5, type: "4択問題", q: "We are all tired of snow. It (     ) for four weeks now.", options: ["has been snowing", "is snowing", "snowed", "will have snowed"], ans: 0 },
+  { id: "1218_06", date: "12/18", num: 6, type: "4択問題", q: "Mike and Ted are good friends. They (     ) each other since childhood.", options: ["are knowing", "were known", "have known", "have been knowing"], ans: 2 },
+  { id: "1218_07", date: "12/18", num: 7, type: "4択問題", q: "\"Have you visited a pyramid?\" \"Yes. I (     ) one when I was in Cairo.\"", options: ["had visited", "have visited", "visited", "have gone to"], ans: 2 },
+  { id: "1218_08", date: "12/18", num: 8, type: "4択問題", q: "Mary is absent today. She (     ) to Hokkaido.", options: ["comes", "has been", "has gone", "has arrived"], ans: 2 },
+  { id: "1218_09", date: "12/18", num: 9, type: "4択問題", q: "He (     ) in Paris for ten years when the war broke out.", options: ["had lived", "was living", "lived", "has lived"], ans: 0 },
+  { id: "1218_10", date: "12/18", num: 10, type: "4択問題", q: "I (     ) in New York for three years when I was a child.", options: ["have once lived", "lived", "had lived", "have been living"], ans: 1 },
+  { id: "1218_11", date: "12/18", num: 11, type: "4択問題", q: "I (     ) a book for an hour when he entered the room.", options: ["had been reading", "had read", "have been reading", "was reading"], ans: 0 },
+  { id: "1218_12", date: "12/18", num: 12, type: "4択問題", q: "The road was muddy, as it (     ) the day before.", options: ["rains", "rained", "has rained", "had rained"], ans: 3 },
+  { id: "1218_13", date: "12/18", num: 13, type: "4択問題", q: "Next month I (     ) Alice for 20 years.", options: ["know", "will have known", "am knowing", "will have been knowing"], ans: 1 },
+  { id: "1218_14", date: "12/18", num: 14, type: "4択問題", q: "By the time she (     ) there, it will be nearly dark.", options: ["get", "gets", "getting", "will get"], ans: 1 },
+  { id: "1218_15", date: "12/18", num: 15, type: "4択問題", q: "Please tell me as soon as you (     ) your homework.", options: ["will have done", "will do", "have done", "had done"], ans: 2 },
+  { id: "1218_16", date: "12/18", num: 16, type: "4択問題", q: "She told me she would be here about six. Anyway, I'll tell you when she (     ).", options: ["comes", "had come", "will come", "would come"], ans: 0 },
+  { id: "1218_17", date: "12/18", num: 17, type: "4択問題", q: "\"John, is Mary still using your camera?\" \"Yes, I wonder when she (     ) it.\"", options: ["returns", "returned", "will return", "has returned"], ans: 2 },
+  { id: "1218_18", date: "12/18", num: 18, type: "4択問題", q: "We don't know if he (     ) back to Japan again.", options: ["does come", "comes", "would come", "will come"], ans: 3 },
+  { id: "1218_19", date: "12/18", num: 19, type: "4択問題", q: "I am sure that he is sick. = He (     ) be sick.", options: ["may", "can", "will", "must"], ans: 3 },
+  { id: "1218_20", date: "12/18", num: 20, type: "4択問題", q: "\"Can I have some sweets? I'm hungry.\" \"You (     ) be hungry. You've just had lunch.\"", options: ["should", "may", "can't", "must"], ans: 2 },
+  // 21-40
+  { id: "1218_21", date: "12/18", num: 21, type: "4択問題", q: "(     ) you live long and die happy!", options: ["Should", "Would", "Can", "May"], ans: 3 },
+  { id: "1218_22", date: "12/18", num: 22, type: "4択問題", q: "The opera starts at seven. We (     ) be late.", options: ["needn't", "mustn't", "don't have to", "haven't to"], ans: 1 },
+  { id: "1218_23", date: "12/18", num: 23, type: "4択問題", q: "We (     ) hurry. There are still thirty minutes before the train leaves.", options: ["must not", "may not", "don't have to", "have not to"], ans: 2 },
+  { id: "1218_24", date: "12/18", num: 24, type: "4択問題", q: "Since it has been snowing for a week, skiing conditions (     ) ideal tomorrow.", options: ["have been", "are", "should be", "were"], ans: 2 },
+  { id: "1218_25", date: "12/18", num: 25, type: "4択問題", q: "When John lived in Oxford, he (     ) often come to see me.", options: ["ought to", "would", "should", "used to"], ans: 1 },
+  { id: "1218_26", date: "12/18", num: 26, type: "4択問題", q: "I think (     ) take a rest; you look ill.", options: ["you would", "you ought", "you'd better", "you'd better to"], ans: 2 },
+  { id: "1218_27", date: "12/18", num: 27, type: "4択問題", q: "You (     ) tell him the truth.", options: ["had better not to", "hadn't better", "didn't have better to", "had better not"], ans: 3 },
+  { id: "1218_28", date: "12/18", num: 28, type: "4択問題", q: "At first Janet did not like raw fish but now she (     ).", options: ["does", "did", "is", "has"], ans: 0 },
+  { id: "1218_29", date: "12/18", num: 29, type: "4択問題", q: "I can't find my glasses. I (     ) them behind in the train.", options: ["may have left", "may leave", "might be leaving", "might leave"], ans: 0 },
+  { id: "1218_30", date: "12/18", num: 30, type: "4択問題", q: "She looks very happy. Something good (     ) to her yesterday.", options: ["might have happened", "might happen", "happen", "may happen"], ans: 0 },
+  { id: "1218_31", date: "12/18", num: 31, type: "4択問題", q: "I don't see their car. They (     ) home.", options: ["should have gone", "must have gone", "ought to have gone", "might go"], ans: 1 },
+  { id: "1218_32", date: "12/18", num: 32, type: "4択問題", q: "You should (     ) it without my permission.", options: ["be not done", "have not done", "not be done", "not have done"], ans: 3 },
+  { id: "1218_33", date: "12/18", num: 33, type: "4択問題", q: "He proposed that another meeting (     ) held next week.", options: ["was", "be", "will be", "would be"], ans: 1 },
+  { id: "1218_34", date: "12/18", num: 34, type: "4択問題", q: "It is necessary that he (     ) it.", options: ["do", "might do", "must do", "may do"], ans: 0 },
+  { id: "1218_35", date: "12/18", num: 35, type: "4択問題", q: "You (     ) be too careful when you drive a car.", options: ["cannot", "have to", "may", "must not"], ans: 0 },
+  { id: "1218_36", date: "12/18", num: 36, type: "4択問題", q: "He has good reason to get very angry. = He (     ) get very angry.", options: ["may as well", "might as well", "may well", "may well as"], ans: 2 },
+  { id: "1218_37", date: "12/18", num: 37, type: "4択問題", q: "There's nothing more to do. We might (     ) go home now.", options: ["as well", "as well as", "so as to", "so well to"], ans: 0 },
+  { id: "1218_38", date: "12/18", num: 38, type: "4択問題", q: "I would rather (     ) here.", options: ["to stay", "than I stay", "staying", "stay"], ans: 3 },
+  { id: "1218_39", date: "12/18", num: 39, type: "4択問題", q: "I would (     ) shopping than study this afternoon.", options: ["like to go", "better go", "rather go", "more go"], ans: 2 },
+  { id: "1218_40", date: "12/18", num: 40, type: "4択問題", q: "If the police (     ) the girl earlier, they might have saved her life.", options: ["had found", "has found", "would find", "could find"], ans: 0 },
+  // 41-60
+  { id: "1218_41", date: "12/18", num: 41, type: "4択問題", q: "If he (     ) care of himself in his younger days, he would not be in hospital now.", options: ["took", "had taken", "would take", "has taken"], ans: 1 },
+  { id: "1218_42", date: "12/18", num: 42, type: "4択問題", q: "I don't think she will visit me, but if she (     ) while I'm out, tell her more details about our company.", options: ["came", "had come", "should come", "will come"], ans: 2 },
+  { id: "1218_43", date: "12/18", num: 43, type: "5択問題", q: "(     ) I known more about his character, I would not have trusted him.", options: ["If", "Could", "Had", "As", "Were"], ans: 2 },
+  { id: "1218_44", date: "12/18", num: 44, type: "4択問題", q: "(     ) you need any help, just let me know.", options: ["Could", "Had", "Should", "Would"], ans: 2 },
+  { id: "1218_45", date: "12/18", num: 45, type: "4択問題", q: "(     ) she to tell us what really happened, we could do our best to solve her problems.", options: ["Were", "Would", "If", "Should"], ans: 0 },
+  { id: "1218_46", date: "12/18", num: 46, type: "4択問題", q: "I (     ) happy to see him, but I didn't have time.", options: ["will have been", "would be", "will be", "would have been"], ans: 3 },
+  { id: "1218_47", date: "12/18", num: 47, type: "4択問題", q: "Why did you go there by taxi? You (     ) my car.", options: ["could have taken", "couldn't have taken", "hadn't taken", "must have taken"], ans: 0 },
+  { id: "1218_48", date: "12/18", num: 48, type: "5択問題", q: "(     ) for the support of the public, the President could not have survived the revolt.", options: ["But", "If it were not", "Regardless", "Unless", "Without"], ans: 0 },
+  { id: "1218_49", date: "12/18", num: 49, type: "4択問題", q: "(     ) the greenhouse effect, the climate on the earth would be much colder.", options: ["Without", "Against", "At", "To"], ans: 0 },
+  { id: "1218_50", date: "12/18", num: 50, type: "4択問題", q: "You speak Spanish very well. I wish I (     ) as well as you.", options: ["can speak", "could speak", "were spoken", "would have spoken"], ans: 1 },
+  { id: "1218_51", date: "12/18", num: 51, type: "4択問題", q: "I know they are busy, but I wish they (     ) come to the party tomorrow.", options: ["will", "would", "had", "would have"], ans: 1 },
+  { id: "1218_52", date: "12/18", num: 52, type: "4択問題", q: "\"May I smoke here?\" \"I'd rather you (     ).\"", options: ["didn't", "won't", "hadn't", "shouldn't"], ans: 0 },
+  { id: "1218_53", date: "12/18", num: 53, type: "4択問題", q: "It is about time you (     ) a Shakespearian play.", options: ["have seen", "had seen", "saw", "will see"], ans: 2 },
+  { id: "1218_54", date: "12/18", num: 54, type: "4択問題", q: "A railway bridge is (     ) over the river.", options: ["being built", "having built", "being building", "building"], ans: 0 },
+  { id: "1218_55", date: "12/18", num: 55, type: "4択問題", q: "Much has (     ) about American values.", options: ["written", "been written", "being written", "been writing"], ans: 1 },
+  { id: "1218_56", date: "12/18", num: 56, type: "4択問題", q: "The girl was (     ) John.", options: ["looked by", "looked at", "looked at by", "looked"], ans: 2 },
+  { id: "1218_57", date: "12/18", num: 57, type: "4択問題", q: "I want to sell my stereo, but nobody is interested (     ) it.", options: ["for buying", "on buying", "in buying", "to buy"], ans: 2 },
+  { id: "1218_58", date: "12/18", num: 58, type: "4択問題", q: "We were (     ) a shower on the way.", options: ["caught", "caught at", "caught in", "caught with"], ans: 2 },
+  { id: "1218_59", date: "12/18", num: 59, type: "4択問題", q: "His name is known (     ) everyone in our town.", options: ["for", "to", "with", "in"], ans: 1 },
+  { id: "1218_60", date: "12/18", num: 60, type: "4択問題", q: "Our city is known (     ) its beauty all over the world.", options: ["by", "for", "as", "to"], ans: 1 },
+  // 61-78
+  { id: "1218_61", date: "12/18", num: 61, type: "4択問題", q: "Although the train was supposed to arrive by seven o'clock, it (     ) by more than two hours.", options: ["delayed", "has delayed", "is delaying", "was delayed"], ans: 3 },
+  { id: "1218_62", date: "12/18", num: 62, type: "4択問題", q: "His aim is (     ) abroad.", options: ["study", "to study", "to studying", "for studying"], ans: 1 },
+  { id: "1218_63", date: "12/18", num: 63, type: "4択問題", q: "(     ) difficult to determine the causes of the accidents.", options: ["There's", "Here's", "It's", "That's"], ans: 2 },
+  { id: "1218_64", date: "12/18", num: 64, type: "4択問題", q: "My suggestion is for more trees (     ) along the streets.", options: ["planting", "to be planted", "to be planting", "to plant"], ans: 1 },
+  { id: "1218_65", date: "12/18", num: 65, type: "4択問題", q: "It was careless (     ) you to forget your homework.", options: ["for", "of", "with", "to"], ans: 1 },
+  { id: "1218_66", date: "12/18", num: 66, type: "4択問題", q: "The word is difficult (     ) in a dictionary.", options: ["to find", "being found", "to be found", "find it"], ans: 0 },
+  { id: "1218_67", date: "12/18", num: 67, type: "4択問題", q: "The Prime Minister (     ) to visit America next month.", options: ["will be", "takes", "is", "makes"], ans: 2 },
+  { id: "1218_68", date: "12/18", num: 68, type: "4択問題", q: "We searched everywhere for the dog, but it was (     ).", options: ["not to find", "not to be found", "to be not found", "to have not found"], ans: 1 },
+  { id: "1218_69", date: "12/18", num: 69, type: "4択問題", q: "She insisted on going abroad, but her father told her (     ).", options: ["not to", "not go", "not to be", "not to go to"], ans: 0 },
+  { id: "1218_70", date: "12/18", num: 70, type: "4択問題", q: "Carl is, (     ), a walking dictionary.", options: ["as well as", "not to say", "so to speak", "that means"], ans: 2 },
+  { id: "1218_71", date: "12/18", num: 71, type: "4択問題", q: "We ran out of gas, and to (     ) matters worse, it started snowing.", options: ["have", "make", "get", "take"], ans: 1 },
+  { id: "1218_72", date: "12/18", num: 72, type: "4択問題", q: "The time for (     ) the problem is over; now we must act.", options: ["discuss", "discussing", "to discuss", "discussion"], ans: 1 },
+  { id: "1218_73", date: "12/18", num: 73, type: "4択問題", q: "He could not bear to think of (     ) to that cruel man.", options: ["his sold dog", "his dog selling", "his dog being sold", "to sell his dog"], ans: 2 },
+  { id: "1218_74", date: "12/18", num: 74, type: "4択問題", q: "I'm looking forward (     ) you at Christmas.", options: ["to see", "to seeing", "to visit", "for seeing"], ans: 1 },
+  { id: "1218_75", date: "12/18", num: 75, type: "4択問題", q: "Most Americans don't object (     ) them by their first name.", options: ["for me to call", "to my calling", "I call", "to be called"], ans: 1 },
+  { id: "1218_76", date: "12/18", num: 76, type: "4択問題", q: "Since Ann started to live alone, she had to get used (     ) by herself.", options: ["cooking", "to cook", "to cooking", "cook"], ans: 2 },
+  { id: "1218_77", date: "12/18", num: 77, type: "4択問題", q: "When it comes (     ), everybody becomes very careful.", options: ["with houses bought", "to buy houses", "to buying houses", "in buying houses"], ans: 2 },
+  { id: "1218_78", date: "12/18", num: 78, type: "4択問題", q: "There's no point (     ) a piano if you never play it.", options: ["to have", "of having", "in having", "for having"], ans: 2 },
+  // 79-98 (並べ替え)
+  { id: "1218_79", date: "12/18", num: 79, type: "並べ替え", q: "ジェームズは明日パリ行きの早朝便に乗る予定だ。\nJames ( )( )( )( )( ) to Paris tomorrow.\n[① taking ② early ③ is ④ an ⑤ flight]", options: ["4-2-3-5-1", "2-4-5-1-3", "3-1-4-2-5", "5-2-1-3-4"], ans: 2 },
+  { id: "1218_80", date: "12/18", num: 80, type: "並べ替え", q: "「あなたはこれから銀行に行く予定ですか」「いや、銀行にはもう行ってきました」\n\"Are you going to the bank?\" \"No, ( )( )( )( )( )( ).\"\n[① already ② I've ③ bank ④ the ⑤ been ⑥ to]", options: ["5-4-6-3-2-1", "2-1-5-6-4-3", "3-4-6-2-5-1", "6-3-1-2-4-5"], ans: 1 },
+  { id: "1218_81", date: "12/18", num: 81, type: "並べ替え", q: "私の友達の1人が私に「パーティは本当に成功だった」と言った。\n( )( )( )( )( )( )( ), \"The party was really a success.\"\n[① me ② friend ③ to ④ a ⑤ mine ⑥ said ⑦ of]", options: ["4-2-7-5-6-3-1", "1-4-2-6-7-5-3", "4-2-1-5-3-7-6", "4-2-5-3-1-6-7"], ans: 0 },
+  { id: "1218_82", date: "12/18", num: 82, type: "並べ替え", q: "到着してから、あなたにお電話します。\nI'll phone ( )( )( )( ).\n[① after ② arrive ③ I ④ you]", options: ["3-1-4-2", "4-1-2-3", "3-4-1-2", "4-1-3-2"], ans: 3 },
+  { id: "1218_83", date: "12/18", num: 83, type: "並べ替え", q: "車が故障したので、私たちはタクシーに乗らなければならなかった。\nThe car broke down, and ( )( )( )( )( )( ).\n[① to ② had ③ get ④ we ⑤ taxi ⑥ a]", options: ["1-5-3-6-2-4", "1-5-4-6-3-2", "4-2-1-3-6-5", "5-6-4-2-1-3"], ans: 2 },
+  { id: "1218_84", date: "12/18", num: 84, type: "並べ替え", q: "君が昨日京都でトムに会ったはずはない。彼はまだイングランドにいるんだ。\n( )( )( )( )( ) in Kyoto yesterday. He is still in England.\n[① Tom ② cannot ③ you ④ seen ⑤ have]", options: ["3-2-5-4-1", "2-3-4-1-5", "5-2-1-3-4", "1-4-5-3-2"], ans: 0 },
+  { id: "1218_85", date: "12/18", num: 85, type: "並べ替え", q: "彼女はまだ若かったのだから、死ぬ必要なんてなかったのに。\nSince she was still young, ( )( )( )( ).\n[① she ② needn't ③ died ④ have]", options: ["4-2-1-3", "2-3-4-1", "1-4-3-2", "1-2-4-3"], ans: 3 },
+  { id: "1218_86", date: "12/18", num: 86, type: "並べ替え", q: "「今彼女の家に電話したよ。彼女は1時間以上前に家を出たって」「そうか。じゃあ、もうここに着いているはずだが」\n\"I just called her home. She left over an hour ago.\" \"Well, ( )( )( )( )( )( )( ), then.\"\n[① now ② here ③ have ④ she ⑤ should ⑥ got ⑦ by]", options: ["3-1-6-2-5-7-4", "4-5-3-6-2-7-1", "4-5-6-2-3-7-1", "3-5-4-1-7-2-6"], ans: 1 },
+  { id: "1218_87", date: "12/18", num: 87, type: "並べ替え", q: "彼を見て笑わずにはいられなかった。\n( )( )( )( )( )( ).\n[① him ② laugh ③ couldn't ④ but ⑤ I ⑥ at]", options: ["5-4-6-1-3-2", "6-1-5-2-4-3", "5-3-4-2-6-1", "1-3-5-6-4-2"], ans: 2 },
+  { id: "1218_88", date: "12/18", num: 88, type: "並べ替え", q: "私があなたなら、そのコートは買わないのだが。\n( )( )( )( )( ) if I were you.\n[① wouldn't ② that ③ I ④ coat ⑤ buy]", options: ["3-1-5-2-4", "3-1-5-4-2", "3-2-4-1-5", "1-2-3-5-4"], ans: 0 },
+  { id: "1218_89", date: "12/18", num: 89, type: "並べ替え", q: "もしあなたの忠告がなかったならば、彼は研究に失敗していたかもしれない。\n( )( )( )( )( )( ) your advice, he might have failed in his study.\n[① for ② if ③ had ④ been ⑤ it ⑥ not]", options: ["3-2-4-5-6-1", "2-6-1-3-4-5", "6-1-2-4-3-5", "2-5-3-6-4-1"], ans: 3 },
+  { id: "1218_90", date: "12/18", num: 90, type: "並べ替え", q: "その家を買えるだけの金がなくて残念だ。\n( )( )( )( )( )( )( )( ) to buy the house.\n[① I'm ② I ③ sorry ④ that ⑤ don't ⑥ money ⑦ enough ⑧ have]", options: ["1-3-4-2-5-8-7-6", "5-8-3-2-6-1-4-7", "2-1-4-3-5-8-7-6", "8-5-4-1-3-2-7-6"], ans: 0 },
+  { id: "1218_91", date: "12/18", num: 91, type: "並べ替え", q: "彼は私を幼い男の子のように扱う。\nHe ( )( )( )( )( )( ).\n[① like ② treats ③ a ④ little ⑤ me ⑥ boy]", options: ["2-5-1-3-4-6", "3-4-6-1-5-2", "2-1-4-6-3-5", "4-5-1-3-2-6"], ans: 0 },
+  { id: "1218_92", date: "12/18", num: 92, type: "並べ替え", q: "この新しい機器は、ある鹿児島の会社によって開発された。\nThis new device ( )( )( )( )( ) Kagoshima.\n[① by ② developed ③ a ④ firm ⑤ in]", options: ["2-1-4-5-3", "1-3-5-4-2", "4-2-1-3-5", "3-4-1-2-5"], ans: 0 },
+  { id: "1218_93", date: "12/18", num: 93, type: "並べ替え", q: "多くの学生が、地域社会で奉仕活動に参加している。\nMany ( )( )( )( )( )( ) in the local community.\n[① students ② involved ③ voluntary ④ in ⑤ work ⑥ are]", options: ["1-6-2-4-3-5", "1-4-2-6-5-3", "2-3-6-1-5-4", "1-3-6-4-5-2"], ans: 0 },
+  { id: "1218_94", date: "12/18", num: 94, type: "並べ替え", q: "電車の中にカメラを忘れて来るなんて君もうかつだったね。\nYou ( )( )( )( )( )( )( ).\n[① careless ② in ③ leave ④ the train ⑤ to ⑥ were ⑦ your camera]", options: ["7-1-5-4-6-3-2", "6-7-1-5-2-3-4", "6-1-5-3-7-2-4", "7-4-2-6-5-3-1"], ans: 2 },
+  { id: "1218_95", date: "12/18", num: 95, type: "並べ替え", q: "75歳にして、祖母は今でも毎週土曜日に卓球をするほど活動的です。\nAt the age of 75, my grandmother ( )( )( )( )( )( ) table-tennis every Saturday.\n[① is ② to ③ active ④ still ⑤ play ⑥ enough]", options: ["3-1-4-6-2-5", "3-6-2-5-1-4", "6-1-3-2-4-5", "1-4-3-6-2-5"], ans: 3 },
+  { id: "1218_96", date: "12/18", num: 96, type: "並べ替え", q: "目を覚ましてみると家が火事になっていた。\nI awoke ( )( )( )( )( )( ).\n[① find ② fire ③ house ④ on ⑤ the ⑥ to]", options: ["3-5-2-6-1-4", "6-1-5-3-4-2", "1-2-5-6-4-3", "4-2-1-5-3-6"], ans: 1 },
+  { id: "1218_97", date: "12/18", num: 97, type: "並べ替え", q: "彼は私がパーティに出席するべきだと言い張る。\n( )( )( )( )( )( )( ).\n[① on ② party ③ he ④ insists ⑤ attending ⑥ me ⑦ the]", options: ["3-4-1-6-5-7-2", "2-3-4-1-5-6-7", "4-2-1-6-5-3-7", "6-4-5-2-1-7-3"], ans: 0 },
+  { id: "1218_98", date: "12/18", num: 98, type: "並べ替え", q: "コーヒーでも(いっしょに)どうですか。\n( )( )( )( )( )( ) some coffee?\n[① having ② do ③ what ④ to ⑤ say ⑥ you]", options: ["3-2-5-6-4-1", "3-2-6-5-4-1", "5-1-3-4-6-2", "1-4-3-2-6-5"], ans: 1 }
+];
+
+// Sortable helpers
+function parseSortTokens(q) {
+  const m = q.q.match(/\[([^\]]+)\]/);
+  if (!m) return [];
+  const raw = m[1].trim();
+  const re = /[①-⑳]\s*([^①-⑳]+)/g;
+  const tokens = [];
+  let match;
+  while ((match = re.exec(raw)) !== null) {
+    tokens.push(match[1].trim());
+  }
+  return tokens;
+}
+
+function getSortPromptWithoutHint(q) {
+  return q.q.replace(/\n\[[^\]]+\]\s*$/, "");
+}
+
+function getCorrectOrderNums(q) {
+  return q.options[q.ans].split("-").map(s => parseInt(s, 10));
+}
+
+function getCorrectOrderWords(q) {
+  const tokens = parseSortTokens(q);
+  const nums = getCorrectOrderNums(q);
+  return nums.map(n => tokens[n - 1] || String(n));
+}
+
+function isSortBoxMode() {
+  const el = document.getElementById("optSortBoxMode");
+  const row = document.getElementById("sortBoxModeRow");
+  return !!(el && el.checked && row && !row.classList.contains("hidden"));
+}
+
+// State
+let progress = loadProgress();
+let displayMode = "all";
+let sessionQuestions = [];
+let sessionAnswers = {};
+let sessionSortOrders = {};
+let sessionSubmitted = {};
+let sessionIndex = 0;
+let timerInterval = null;
+let elapsedSeconds = 0;
+let autoPlayTimer = null;
+let autoPlayLocked = false;
+let currentChunkIndex = 0;
+let expandedMasteryId = null;
+let draggingInfo = null;
+
+// Init
+document.addEventListener("DOMContentLoaded", () => {
+  initVersion();
+  initDateControls();
+  initSlideHints();
+  updateTypeBadges();
+  updateRangeCount();
+  updateSortBoxVisibility();
+  updateAutoPlayState();
+  renderHistoryTable();
+});
+
+function initVersion() {
+  const maxDate = ALL_QUESTIONS.reduce((max, q) => {
+    const code = q.date.replace("/", "");
+    return code > max ? code : max;
+  }, "0000");
+  document.getElementById("appVersionFooter").textContent = `ver.${maxDate}.${APP_UPDATE_COUNT}`;
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch (e) {}
+}
+
+function getRecord(id) {
+  if (!progress[id]) {
+    progress[id] = { t: 0, c: 0, m: "" };
+  }
+  return progress[id];
+}
+
+function initDateControls() {
+  const dates = [...new Set(ALL_QUESTIONS.map(q => q.date))];
+  const checksWrap = document.getElementById("dateChecks");
+  const startSel = document.getElementById("startDate");
+  const endSel = document.getElementById("endDate");
+  const filterDate = document.getElementById("filterDate");
+
+  checksWrap.innerHTML = "";
+  startSel.innerHTML = "";
+  endSel.innerHTML = "";
+
+  dates.forEach(d => {
+    const lbl = document.createElement("label");
+    lbl.className = "date-chip";
+    lbl.innerHTML = `<input type="checkbox" value="${d}" checked onchange="onDateFilterChange()"> ${d}`;
+    checksWrap.appendChild(lbl);
+
+    startSel.innerHTML += `<option value="${d}">${d}</option>`;
+    endSel.innerHTML += `<option value="${d}">${d}</option>`;
+    filterDate.innerHTML += `<option value="${d}">${d}</option>`;
+  });
+
+  startSel.value = dates[0];
+  endSel.value = dates[dates.length - 1];
+  const maxNum = ALL_QUESTIONS.filter(q => q.date === dates[dates.length - 1]).length;
+  document.getElementById("endNum").value = maxNum;
+  document.getElementById("startNum").max = maxNum;
+  document.getElementById("endNum").max = maxNum;
+}
+
+function onDateFilterChange() {
+  updateRangeCount();
+  updateSortBoxVisibility();
+  updateAutoPlayState();
+}
+
+function findQuestionIndexByDateNum(date, num) {
+  return ALL_QUESTIONS.findIndex(q => q.date === date && q.num === Number(num));
+}
+
+function onRangeChange(which) {
+  const sDateEl = document.getElementById("startDate");
+  const sNumEl = document.getElementById("startNum");
+  const eDateEl = document.getElementById("endDate");
+  const eNumEl = document.getElementById("endNum");
+
+  let sNum = Math.max(1, parseInt(sNumEl.value || "1", 10));
+  let eNum = Math.max(1, parseInt(eNumEl.value || "1", 10));
+
+  const sMax = ALL_QUESTIONS.filter(q => q.date === sDateEl.value).length;
+  const eMax = ALL_QUESTIONS.filter(q => q.date === eDateEl.value).length;
+  if (sNum > sMax) sNum = sMax;
+  if (eNum > eMax) eNum = eMax;
+  sNumEl.value = sNum;
+  eNumEl.value = eNum;
+
+  const sIdx = findQuestionIndexByDateNum(sDateEl.value, sNum);
+  const eIdx = findQuestionIndexByDateNum(eDateEl.value, eNum);
+
+  if (sIdx !== -1 && eIdx !== -1 && eIdx < sIdx) {
+    if (which === "end") {
+      eDateEl.value = sDateEl.value;
+      eNumEl.value = sNumEl.value;
+    } else {
+      sDateEl.value = eDateEl.value;
+      sNumEl.value = eNumEl.value;
+    }
+  }
+
+  updateTypeBadges();
+  updateRangeCount();
+  updateSortBoxVisibility();
+  updateAutoPlayState();
+}
+
+function updateTypeBadges() {
+  const sDate = document.getElementById("startDate").value;
+  const sNum = Number(document.getElementById("startNum").value || 1);
+  const eDate = document.getElementById("endDate").value;
+  const eNum = Number(document.getElementById("endNum").value || 1);
+
+  const sQ = ALL_QUESTIONS.find(q => q.date === sDate && q.num === sNum);
+  const eQ = ALL_QUESTIONS.find(q => q.date === eDate && q.num === eNum);
+
+  document.getElementById("startTypeBadge").textContent = sQ ? sQ.type : "該当なし";
+  document.getElementById("endTypeBadge").textContent = eQ ? eQ.type : "該当なし";
+}
+
+function getFilteredQuestionsForSession() {
+  const sDate = document.getElementById("startDate").value;
+  const sNum = Number(document.getElementById("startNum").value || 1);
+  const eDate = document.getElementById("endDate").value;
+  const eNum = Number(document.getElementById("endNum").value || 1);
+
+  const sIdx = findQuestionIndexByDateNum(sDate, sNum);
+  const eIdx = findQuestionIndexByDateNum(eDate, eNum);
+  if (sIdx === -1 || eIdx === -1 || eIdx < sIdx) return [];
+
+  // Always prioritize the Start to End slice range FIRST over the date group checkboxes
+  return ALL_QUESTIONS.slice(sIdx, eIdx + 1);
+}
+
+function updateRangeCount() {
+  const list = getFilteredQuestionsForSession();
+  document.getElementById("rangeCountLabel").textContent = `選択中の問題数：${list.length}問`;
+}
+
+function updateSortBoxVisibility() {
+  const row = document.getElementById("sortBoxModeRow");
+  if (!row) return;
+  const list = getFilteredQuestionsForSession();
+  const hasSort = list.some(q => q.type === "並べ替え");
+  if (hasSort) {
+    row.classList.remove("hidden");
+  } else {
+    row.classList.add("hidden");
+  }
+}
+
+function setDisplayMode(mode) {
+  displayMode = mode;
+  document.getElementById("modeAll").classList.toggle("active", mode === "all");
+  document.getElementById("modeChunk").classList.toggle("active", mode === "chunk");
+  document.getElementById("panelAll").classList.toggle("hidden", mode !== "all");
+  document.getElementById("panelChunk").classList.toggle("hidden", mode !== "chunk");
+}
+
+function updateAutoPlayState() {
+  const instant = document.getElementById("optInstant").checked;
+  const oneByOne = document.getElementById("optOneByOne").checked;
+  const wrap = document.getElementById("autoPlayWrap");
+  const autoEl = document.getElementById("optAutoPlay");
+  const noteEl = document.getElementById("autoPlayNote");
+
+  if (instant && oneByOne) {
+    wrap.classList.remove("hidden");
+  } else {
+    wrap.classList.add("hidden");
+    autoEl.checked = false;
+    autoEl.disabled = false;
+    wrap.classList.remove("dimmed");
+    noteEl.classList.add("hidden");
+    return;
+  }
+
+  const list = getFilteredQuestionsForSession();
+  const onlySort = list.length > 0 && list.every(q => q.type === "並べ替え");
+  const sortBoxOn = isSortBoxMode();
+
+  if (onlySort && sortBoxOn) {
+    autoEl.checked = false;
+    autoEl.disabled = true;
+    wrap.classList.add("dimmed");
+    noteEl.classList.remove("hidden");
+  } else {
+    autoEl.disabled = false;
+    wrap.classList.remove("dimmed");
+    noteEl.classList.add("hidden");
+  }
+}
+
+function switchTab(tab) {
+  clearTimeout(autoPlayTimer);
+  stopTimer();
+  document.getElementById("tabQuiz").classList.toggle("active", tab === "quiz");
+  document.getElementById("tabHistory").classList.toggle("active", tab === "history");
+
+  document.getElementById("viewSetup").classList.toggle("hidden", tab !== "quiz");
+  document.getElementById("viewQuiz").classList.add("hidden");
+  document.getElementById("viewResult").classList.add("hidden");
+  document.getElementById("viewHistory").classList.toggle("hidden", tab !== "history");
+
+  if (tab === "history") renderHistoryTable();
+}
+
+function startQuiz() {
+  const list = getFilteredQuestionsForSession();
+  if (list.length === 0) {
+    showToast("出題できる問題がありません");
+    return;
+  }
+  sessionQuestions = [...list];
+  if (document.getElementById("optRandom").checked) {
+    for (let i = sessionQuestions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [sessionQuestions[i], sessionQuestions[j]] = [sessionQuestions[j], sessionQuestions[i]];
+    }
+  }
+  sessionAnswers = {};
+  sessionSortOrders = {};
+  sessionSubmitted = {};
+  sessionIndex = 0;
+  currentChunkIndex = 0;
+  autoPlayLocked = false;
+  elapsedSeconds = 0;
+
+  sessionQuestions.forEach(q => {
+    if (q.type === "並べ替え") {
+      const tokens = parseSortTokens(q);
+      const arr = tokens.map((_, i) => i + 1);
+      const correctStr = getCorrectOrderNums(q).join("-");
+      for (let attempt = 0; attempt < 5; attempt++) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        if (arr.join("-") !== correctStr) break;
+      }
+      sessionSortOrders[q.id] = arr;
+    }
+  });
+
+  updateTimerDisplay();
+  startTimer();
+
+  document.getElementById("viewSetup").classList.add("hidden");
+  document.getElementById("viewResult").classList.add("hidden");
+  document.getElementById("viewQuiz").classList.remove("hidden");
+
+  renderQuizView();
+}
+
+function startTimer() {
+  stopTimer();
+  timerInterval = setInterval(() => {
+    elapsedSeconds++;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateTimerDisplay() {
+  document.getElementById("timerBadge").textContent = formatTime(elapsedSeconds);
+}
+
+function isAutoPlayActive() {
+  return displayMode === "all" &&
+    document.getElementById("optInstant").checked &&
+    document.getElementById("optOneByOne").checked &&
+    document.getElementById("optAutoPlay").checked &&
+    !document.getElementById("optAutoPlay").disabled;
+}
+
+function checkQuestionCorrect(q) {
+  if (isSortBoxMode() && q.type === "並べ替え") {
+    const userArr = sessionAnswers[q.id];
+    if (!userArr) return false;
+    return userArr.join("-") === getCorrectOrderNums(q).join("-");
+  }
+  return sessionAnswers[q.id] === q.ans;
+}
+
+function renderQuizView() {
+  const body = document.getElementById("quizBody");
+  const nav = document.getElementById("quizNav");
+  body.innerHTML = "";
+  nav.innerHTML = "";
+
+  const isOneByOne = displayMode === "all" && document.getElementById("optOneByOne").checked;
+  const isInstant = displayMode === "all" ? document.getElementById("optInstant").checked : document.getElementById("optChunkInstant").checked;
+  const autoPlay = isAutoPlayActive();
+
+  if (isOneByOne) {
+    const q = sessionQuestions[sessionIndex];
+    document.getElementById("quizProgressText").textContent = `${sessionIndex + 1} / ${sessionQuestions.length}`;
+    body.appendChild(createQuestionCard(q, sessionIndex, isInstant, autoPlay));
+
+    const isSortBoxQ = isSortBoxMode() && q.type === "並べ替え";
+    const answered = isSortBoxQ ? !!sessionSubmitted[q.id] : (sessionAnswers[q.id] !== undefined);
+    const isCorrect = answered && checkQuestionCorrect(q);
+
+    // NEVER auto-advance on sort-box questions; always show '次へ' / '結果を見る' after submitting
+    const showNextBtn = isSortBoxQ
+      ? (!isInstant || answered)
+      : (!autoPlay || (answered && !isCorrect));
+
+    if (showNextBtn) {
+      const nextBtn = document.createElement("button");
+      nextBtn.className = "btn btn-primary";
+      const isLast = sessionIndex === sessionQuestions.length - 1;
+      nextBtn.textContent = isLast ? "結果を見る" : "次へ";
+      nextBtn.onclick = () => {
+        if (isLast) finishQuiz();
+        else {
+          sessionIndex++;
+          renderQuizView();
+        }
+      };
+      nav.appendChild(nextBtn);
+    }
+  } else if (displayMode === "chunk") {
+    const size = Math.max(1, parseInt(document.getElementById("optChunkSize").value || "10", 10));
+    const start = currentChunkIndex * size;
+    const end = Math.min(start + size, sessionQuestions.length);
+    document.getElementById("quizProgressText").textContent = `${start + 1}〜${end} / ${sessionQuestions.length}`;
+
+    for (let i = start; i < end; i++) {
+      body.appendChild(createQuestionCard(sessionQuestions[i], i, isInstant, false));
+    }
+
+    const isLastChunk = end >= sessionQuestions.length;
+    const btn = document.createElement("button");
+    btn.className = "btn btn-primary";
+    btn.textContent = isLastChunk ? "採点して結果を見る" : "次の区切りへ";
+    btn.onclick = () => {
+      if (isLastChunk) finishQuiz();
+      else {
+        currentChunkIndex++;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderQuizView();
+      }
+    };
+    nav.appendChild(btn);
+  } else {
+    document.getElementById("quizProgressText").textContent = `全 ${sessionQuestions.length} 問`;
+    sessionQuestions.forEach((q, idx) => {
+      body.appendChild(createQuestionCard(q, idx, isInstant, false));
+    });
+    const btn = document.createElement("button");
+    btn.className = "btn btn-primary";
+    btn.textContent = "採点して結果を見る";
+    btn.onclick = finishQuiz;
+    nav.appendChild(btn);
+  }
+}
+
+function createQuestionCard(q, idx, isInstant, autoPlay) {
+  const card = document.createElement("div");
+  card.className = "q-card";
+
+  const useSortBox = isSortBoxMode() && q.type === "並べ替え";
+  const promptText = useSortBox ? getSortPromptWithoutHint(q) : q.q;
+
+  card.innerHTML = `
+    <div class="q-header">
+      <span class="q-id-badge">${q.date} #${q.num}（${q.type}）</span>
+    </div>
+    <div class="q-text">${escapeHtml(promptText)}</div>
+  `;
+
+  if (useSortBox) {
+    renderSortBoxBody(card, q, isInstant);
+    return card;
+  }
+
+  const selected = sessionAnswers[q.id];
+  const answered = selected !== undefined;
+
+  const optsWrap = document.createElement("div");
+  optsWrap.className = "options";
+
+  q.options.forEach((opt, optIdx) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = opt;
+
+    if (answered) {
+      if (isInstant) {
+        b.disabled = true;
+        if (optIdx === q.ans) b.classList.add("correct");
+        else if (optIdx === selected) b.classList.add("wrong");
+      } else {
+        if (optIdx === selected) b.classList.add("selected");
+      }
+    }
+
+    b.onclick = () => handleAnswer(q, optIdx, isInstant, autoPlay);
+    optsWrap.appendChild(b);
+  });
+
+  card.appendChild(optsWrap);
+
+  if (answered && isInstant) {
+    const ok = selected === q.ans;
+    const fb = document.createElement("div");
+    fb.className = `feedback-banner ${ok ? "ok" : "ng"}`;
+    if (autoPlay && ok) {
+      fb.textContent = "正解";
+    } else {
+      fb.textContent = ok ? "◯ 正解！" : `✕ 不正解（正解：${q.options[q.ans]}）`;
+    }
+    card.appendChild(fb);
+  }
+
+  return card;
+}
+
+function renderSortBoxBody(card, q, isInstant) {
+  const tokens = parseSortTokens(q);
+  const correctNums = getCorrectOrderNums(q);
+  const order = sessionSortOrders[q.id] || tokens.map((_, i) => i + 1);
+  const submitted = !!sessionSubmitted[q.id];
+
+  const hint = document.createElement("div");
+  hint.className = "sort-hint";
+  hint.textContent = "ボックスをドラッグ、または ▲ / ▼ で正しい語順に並べ替えてください。";
+  card.appendChild(hint);
+
+  const listEl = document.createElement("div");
+  listEl.className = "sort-list";
+
+  order.forEach((tokenNum, posIdx) => {
+    const item = document.createElement("div");
+    item.className = "sort-item";
+    item.draggable = !(isInstant && submitted);
+
+    if (isInstant && submitted) {
+      const okPos = tokenNum === correctNums[posIdx];
+      item.classList.add(okPos ? "pos-ok" : "pos-ng");
+    }
+
+    const left = document.createElement("div");
+    left.className = "sort-left";
+    left.innerHTML = `<span class="sort-pos">${posIdx + 1}</span><span class="sort-word">${escapeHtml(tokens[tokenNum - 1] || "")}</span>`;
+    item.appendChild(left);
+
+    const ctrls = document.createElement("div");
+    ctrls.className = "sort-controls";
+
+    const upBtn = document.createElement("button");
+    upBtn.className = "sort-move-btn";
+    upBtn.textContent = "▲";
+    upBtn.disabled = posIdx === 0 || (isInstant && submitted);
+    upBtn.onclick = (e) => {
+      e.stopPropagation();
+      moveSortItem(q.id, posIdx, posIdx - 1);
+    };
+
+    const downBtn = document.createElement("button");
+    downBtn.className = "sort-move-btn";
+    downBtn.textContent = "▼";
+    downBtn.disabled = posIdx === order.length - 1 || (isInstant && submitted);
+    downBtn.onclick = (e) => {
+      e.stopPropagation();
+      moveSortItem(q.id, posIdx, posIdx + 1);
+    };
+
+    ctrls.appendChild(upBtn);
+    ctrls.appendChild(downBtn);
+    item.appendChild(ctrls);
+
+    item.addEventListener("dragstart", () => {
+      if (isInstant && submitted) return;
+      draggingInfo = { qid: q.id, fromIdx: posIdx };
+      item.classList.add("dragging");
+    });
+    item.addEventListener("dragend", () => {
+      item.classList.remove("dragging");
+      draggingInfo = null;
+    });
+    item.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+    item.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (!draggingInfo || draggingInfo.qid !== q.id) return;
+      moveSortItem(q.id, draggingInfo.fromIdx, posIdx);
+    });
+
+    listEl.appendChild(item);
+  });
+
+  card.appendChild(listEl);
+
+  if (isInstant && !submitted) {
+    const checkBtn = document.createElement("button");
+    checkBtn.className = "btn btn-primary sort-submit-btn";
+    checkBtn.textContent = "この語順で決定する";
+    checkBtn.onclick = () => submitSortBoxAnswer(q);
+    card.appendChild(checkBtn);
+  } else if (isInstant && submitted) {
+    const ok = checkQuestionCorrect(q);
+    const fb = document.createElement("div");
+    fb.className = `feedback-banner ${ok ? "ok" : "ng"}`;
+    const correctStr = getCorrectOrderWords(q).join(" ");
+    fb.textContent = ok ? "◯ 正解！" : `✕ 不正解（正解：${correctStr}）`;
+    card.appendChild(fb);
+  } else if (!isInstant) {
+    sessionAnswers[q.id] = [...order];
+  }
+}
+
+function moveSortItem(qid, fromIdx, toIdx) {
+  const arr = sessionSortOrders[qid];
+  if (!arr || fromIdx === toIdx || toIdx < 0 || toIdx >= arr.length) return;
+  const [moved] = arr.splice(fromIdx, 1);
+  arr.splice(toIdx, 0, moved);
+  sessionAnswers[qid] = [...arr];
+  renderQuizView();
+}
+
+function submitSortBoxAnswer(q) {
+  const arr = sessionSortOrders[q.id] || [];
+  sessionAnswers[q.id] = [...arr];
+  sessionSubmitted[q.id] = true;
+  // Never auto-advance on sort-box questions
+  renderQuizView();
+}
+
+function handleAnswer(q, optIdx, isInstant, autoPlay) {
+  if (autoPlayLocked) return;
+  if (isInstant && sessionAnswers[q.id] !== undefined) return;
+
+  sessionAnswers[q.id] = optIdx;
+
+  if (autoPlay && optIdx === q.ans) {
+    autoPlayLocked = true;
+    renderQuizView();
+    autoPlayTimer = setTimeout(() => {
+      autoPlayLocked = false;
+      if (sessionIndex < sessionQuestions.length - 1) {
+        sessionIndex++;
+        renderQuizView();
+      } else {
+        finishQuiz();
+      }
+    }, 400);
+    return;
+  }
+
+  renderQuizView();
+}
+
+function openRetireModal() {
+  document.getElementById("retireModal").classList.remove("hidden");
+}
+
+function closeRetireModal() {
+  document.getElementById("retireModal").classList.add("hidden");
+}
+
+function confirmRetire() {
+  closeRetireModal();
+  finishQuiz();
+}
+
+function finishQuiz() {
+  clearTimeout(autoPlayTimer);
+  stopTimer();
+
+  const sortBoxOn = isSortBoxMode();
+  let correctCount = 0;
+
+  sessionQuestions.forEach(q => {
+    if (sortBoxOn && q.type === "並べ替え" && sessionAnswers[q.id] === undefined) {
+      sessionAnswers[q.id] = [...(sessionSortOrders[q.id] || [])];
+    }
+
+    const sel = sessionAnswers[q.id];
+    if (sel !== undefined) {
+      const rec = getRecord(q.id);
+      rec.t++;
+      if (checkQuestionCorrect(q)) {
+        rec.c++;
+        correctCount++;
+      }
+    }
+  });
+  saveProgress();
+
+  const total = sessionQuestions.length;
+  const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  document.getElementById("resScore").textContent = `${correctCount}/${total}`;
+  document.getElementById("resRate").textContent = `${rate}%`;
+  document.getElementById("resTime").textContent = formatTime(elapsedSeconds);
+
+  const tbody = document.getElementById("resTableBody");
+  tbody.innerHTML = "";
+  sessionQuestions.forEach(q => {
+    const sel = sessionAnswers[q.id];
+    const ok = sel !== undefined && checkQuestionCorrect(q);
+    let youHtml = "未解答";
+    let ansText = escapeHtml(q.options[q.ans]);
+
+    if (sortBoxOn && q.type === "並べ替え") {
+      const tokens = parseSortTokens(q);
+      const correctNums = getCorrectOrderNums(q);
+      ansText = escapeHtml(correctNums.map(n => tokens[n - 1] || n).join(" "));
+      if (Array.isArray(sel)) {
+        youHtml = sel.map((num, idx) => {
+          const word = escapeHtml(tokens[num - 1] || String(num));
+          const cls = num === correctNums[idx] ? "word-ok" : "word-ng";
+          return `<span class="${cls}">${word}</span>`;
+        }).join(" ");
+      }
+    } else if (sel !== undefined) {
+      youHtml = escapeHtml(q.options[sel]);
+    }
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td style="white-space:nowrap; font-weight:700;">${q.id}</td>
+      <td style="max-width:260px;">${escapeHtml(q.q.split("\n")[0])}</td>
+      <td style="min-width:140px;">${youHtml}</td>
+      <td style="font-weight:700; min-width:140px;">${ansText}</td>
+      <td style="font-weight:800; color:${sel === undefined ? '#64748b' : ok ? 'var(--success)' : 'var(--danger)'};">${sel === undefined ? "−" : ok ? "◯" : "✕"}</td>
+      <td class="mastery-cell" id="res-m-${q.id}"></td>
+    `;
+    tbody.appendChild(tr);
+    renderMasteryWidget(document.getElementById(`res-m-${q.id}`), q.id, renderResultMastery);
+  });
+
+  document.getElementById("viewQuiz").classList.add("hidden");
+  document.getElementById("viewResult").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderResultMastery() {
+  sessionQuestions.forEach(q => {
+    const cell = document.getElementById(`res-m-${q.id}`);
+    if (cell) renderMasteryWidget(cell, q.id, renderResultMastery);
+  });
+}
+
+function backToSetup() {
+  document.getElementById("viewResult").classList.add("hidden");
+  document.getElementById("viewSetup").classList.remove("hidden");
+}
+
+function renderHistoryTable() {
+  const fDate = document.getElementById("filterDate").value;
+  const fType = document.getElementById("filterType").value;
+  const fMastery = document.getElementById("filterMastery").value;
+  const fSort = document.getElementById("filterSort").value;
+
+  // ONLY questions answered correctly at least once (rec.c > 0)
+  const clearedQuestions = ALL_QUESTIONS.filter(q => getRecord(q.id).c > 0);
+  const pct = Math.round((clearedQuestions.length / ALL_QUESTIONS.length) * 100);
+  document.getElementById("overallRateText").textContent = `${pct}% (${clearedQuestions.length} / ${ALL_QUESTIONS.length})`;
+  document.getElementById("overallFill").style.width = `${pct}%`;
+
+  const tbody = document.getElementById("histTableBody");
+  tbody.innerHTML = "";
+
+  let filtered = clearedQuestions.filter(q => {
+    const rec = getRecord(q.id);
+    if (fDate !== "all" && q.date !== fDate) return false;
+    if (fType !== "all" && q.type !== fType) return false;
+    if (fMastery === "none" && rec.m !== "") return false;
+    if (fMastery !== "all" && fMastery !== "none" && rec.m !== fMastery) return false;
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    const ra = getRecord(a.id);
+    const rb = getRecord(b.id);
+    if (fSort === "id_desc") return b.id.localeCompare(a.id);
+    if (fSort === "rate_desc") {
+      const pa = ra.t > 0 ? ra.c / ra.t : 0;
+      const pb = rb.t > 0 ? rb.c / rb.t : 0;
+      return pb - pa || a.id.localeCompare(b.id);
+    }
+    if (fSort === "tries_desc") {
+      return rb.t - ra.t || a.id.localeCompare(b.id);
+    }
+    return a.id.localeCompare(b.id);
+  });
+
+  if (filtered.length === 0) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="6" class="empty-state">条件に合う問題がありません（1度でも正解した問題がここに表示されます）</td>`;
+    tbody.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach(q => {
+    const rec = getRecord(q.id);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td style="white-space:nowrap; font-weight:700;">${q.id}</td>
+      <td style="white-space:nowrap;">${q.type}</td>
+      <td style="max-width:260px;">${escapeHtml(q.q.split("\n")[0])}</td>
+      <td style="font-weight:700;">${escapeHtml(q.options[q.ans])}</td>
+      <td style="white-space:nowrap;">${rec.c}/${rec.t}</td>
+      <td class="mastery-cell" id="hist-m-${q.id}"></td>
+    `;
+    tbody.appendChild(tr);
+    renderMasteryWidget(document.getElementById(`hist-m-${q.id}`), q.id, renderHistoryTable);
+  });
+}
+
+function renderMasteryWidget(container, id, onUpdate) {
+  const rec = getRecord(id);
+  const isExpanded = expandedMasteryId === id;
+  container.innerHTML = "";
+
+  const track = document.createElement("div");
+  track.className = `mastery-track ${isExpanded ? "expanded" : "collapsed"}`;
+
+  const states = [
+    { key: "x", label: "✕", cls: "active-x" },
+    { key: "t", label: "△", cls: "active-t" },
+    { key: "o", label: "◯", cls: "active-o" }
+  ];
+
+  if (!isExpanded) {
+    const cur = states.find(s => s.key === rec.m) || { key: "", label: "−", cls: "" };
+    const b = document.createElement("button");
+    b.className = `m-btn ${cur.cls}`;
+    b.textContent = cur.label;
+    b.onclick = (e) => {
+      e.stopPropagation();
+      expandedMasteryId = id;
+      onUpdate();
+    };
+    track.appendChild(b);
+  } else {
+    states.forEach(s => {
+      const b = document.createElement("button");
+      b.className = `m-btn ${rec.m === s.key ? s.cls : ""}`;
+      b.textContent = s.label;
+      b.onclick = (e) => {
+        e.stopPropagation();
+        // Tap already-selected symbol to reset to unset ("")
+        rec.m = (rec.m === s.key) ? "" : s.key;
+        saveProgress();
+        expandedMasteryId = null;
+        onUpdate();
+      };
+      track.appendChild(b);
+    });
+  }
+
+  container.appendChild(track);
+}
+
+function initSlideHints() {
+  [
+    ["resTableScroll", "resSlideHint"],
+    ["histTableScroll", "histSlideHint"]
+  ].forEach(([scrollId, hintId]) => {
+    const sc = document.getElementById(scrollId);
+    const ht = document.getElementById(hintId);
+    if (!sc || !ht) return;
+    const hide = () => ht.classList.add("hidden");
+    sc.addEventListener("scroll", hide, { once: true });
+    sc.addEventListener("touchstart", hide, { once: true });
+  });
+}
+
+function openSpellModal() {
+  const payload = JSON.stringify(progress);
+  const encoded = btoa(unescape(encodeURIComponent(payload)));
+  document.getElementById("spellExportText").value = encoded;
+  document.getElementById("spellImportText").value = "";
+  document.getElementById("spellError").classList.add("hidden");
+  document.getElementById("spellModal").classList.remove("hidden");
+}
+
+function closeSpellModal() {
+  document.getElementById("spellModal").classList.add("hidden");
+}
+
+function copySpell() {
+  const ta = document.getElementById("spellExportText");
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  try {
+    document.execCommand("copy");
+    showToast("呪文をコピーしました！");
+  } catch (e) {
+    showToast("長押ししてコピーしてください");
+  }
+}
+
+function importSpell() {
+  const raw = document.getElementById("spellImportText").value.trim();
+  const errEl = document.getElementById("spellError");
+  if (!raw) {
+    errEl.textContent = "呪文を貼り付けてください。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    const decoded = decodeURIComponent(escape(atob(raw)));
+    const parsed = JSON.parse(decoded);
+    if (typeof parsed !== "object" || parsed === null) throw new Error();
+    progress = parsed;
+    saveProgress();
+    renderHistoryTable();
+    closeSpellModal();
+    showToast("進捗を復元しました！");
+  } catch (e) {
+    errEl.textContent = "呪文の形式が正しくありません。コピーし直してください。";
+    errEl.classList.remove("hidden");
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  setTimeout(() => t.classList.add("hidden"), 2200);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+</script>
+</body>
+</html>
